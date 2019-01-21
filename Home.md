@@ -1,0 +1,26 @@
+Welcome to the booze-tools wiki!
+
+This will become the programming-language development workbench for the booze language project. Yes, there are other language tools out there, but this is a journey and I plan to enjoy the view.
+
+Right now the mini-parser and mini-scanner work. These approximate the functionality of Bison and Flex, or Yacc and Lex, but within a Python environment. Also, they don't build and store tables for later use: they plug directly into the language through decorators (which can also be applied to other things for simple common cases).
+
+Demonstration is found in the unit tests. They're not imposing, but they (mostly) exercise things.
+
+No attempt is made to be the very highest performing, but:
+* they do have some features not found in other such tools, and
+* every effort is made to keep the code as simple and small as is reasonable.
+
+The mini-parser can be instructed to build a table with various different start symbols; it will then allow the parse(...) call to specify the start-symbol of interest. This is used in the mini-scanner, which allows to name sub-expressions by parsing 'Regular', but an entire rule (including begin-of-line anchor and trailing context) by parsing the main symbol 'Pattern'. In your application, you might want to be able to parse a specific sub-phrase of a larger language.
+
+The mini-scanner also supports:
+* rule ranks, which can override the general leftmost-longest heuristic and yield a shorter match that ranks higher.
+* intersection of character classes: [A-Z&&^AEIOU] is the upper-case consonants.
+* perl-style counted repetitions. For example, one of the regex scanning rules is (effectively) '\\U{digit}{8}'.
+* named subexpressions. If the subexpression is a character class, it may be referred to inside another character class.
+
+Known Caveats:
+* Variable-Stem Variable-Trailing-Context is not presently supported. It could be done, but it's somewhat involved and seems an unlikely case in practice.
+* Anchors and trailing context need test coverage. I have only proved them correct.
+* Precedence declarations are highest-first, which makes more sense to me than the YACC/BISON style of lowest-first. This could be made configurable if there is demand.
+* The dot in a regular expression is interpreted not to match vertical whitespace, and similar for the upper-case shorthands such as \D or \W. However, the complement of a character class, such as [^aeiou], will absolutely match vertical whitespace.
+
