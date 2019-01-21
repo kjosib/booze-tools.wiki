@@ -1,8 +1,13 @@
-Welcome to the booze-tools wiki!
+# Welcome to the booze-tools wiki!
 
 This will become the programming-language development workbench for the booze language project. Yes, there are other language tools out there, but this is a journey and I plan to enjoy the view.
 
-Right now the mini-parser and mini-scanner work. These approximate the functionality of Bison and Flex, or Yacc and Lex, but within a Python environment. Also, they don't build and store tables for later use: they plug directly into the language through decorators (which can also be applied to other things for simple common cases).
+For now there are two major components. Eventually there will be more. These are:
+
+* MiniParse -- works great.
+* MiniScan -- still has a few issues.
+
+These approximate the functionality of Bison and Flex, or Yacc and Lex, but within a Python environment. Also, they don't build and store tables for later use: they plug directly into the language through decorators (which can also be applied to other things for simple common cases).
 
 Demonstration is found in the unit tests. They're not imposing, but they (mostly) exercise things.
 
