@@ -15,12 +15,13 @@ The mini-parser can be instructed to build a table with various different start 
 The mini-scanner also supports:
 * rule ranks, which can override the general leftmost-longest heuristic and yield a shorter match that ranks higher.
 * intersection of character classes: [A-Z&&^AEIOU] is the upper-case consonants.
-* perl-style counted repetitions. For example, one of the regex scanning rules is (effectively) '\\\\U{digit}{8}'.
+* perl-style counted repetitions. For example, one of the regex scanning rules is (effectively) '\\\\U{hex}{8}', which gets interpreted as a 32-bit Unicode codepoint reference.
 * named subexpressions. If the subexpression is a character class, it may be referred to inside another character class.
+* Unicode input.
 
 Known Caveats:
 * Variable-Stem Variable-Trailing-Context is not presently supported. It could be done, but it's somewhat involved and seems an unlikely case in practice.
 * Anchors and trailing context need test coverage. I have only proved them correct.
 * Precedence declarations are highest-first, which makes more sense to me than the YACC/BISON style of lowest-first. This could be made configurable if there is demand.
 * The dot in a regular expression is interpreted not to match vertical whitespace, and similar for the upper-case shorthands such as \D or \W. However, the complement of a character class, such as [^aeiou], will absolutely match vertical whitespace.
-
+* It would be nice to be able to plug in the Unicode character class definitions (either narrow or full) into the set of preloaded character classes. (There is a parameter for this, but it doesn't do anything good yet.)
