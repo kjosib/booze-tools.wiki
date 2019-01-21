@@ -15,7 +15,7 @@ The mini-parser can be instructed to build a table with various different start 
 The mini-scanner also supports:
 * rule ranks, which can override the general leftmost-longest heuristic and yield a shorter match that ranks higher.
 * intersection of character classes: [A-Z&&^AEIOU] is the upper-case consonants.
-* perl-style counted repetitions. For example, one of the regex scanning rules is (effectively) '\\U{digit}{8}'.
+* perl-style counted repetitions. For example, one of the regex scanning rules is (effectively) '\\\\U{digit}{8}'.
 * named subexpressions. If the subexpression is a character class, it may be referred to inside another character class.
 
 Known Caveats:
