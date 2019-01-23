@@ -27,5 +27,5 @@ The mini-scanner also supports:
 Known Caveats:
 * Variable-Stem Variable-Trailing-Context is not presently supported. It could be done, but it's somewhat involved and seems an unlikely case in practice.
 * Precedence declarations are highest-first, which makes more sense to me than the YACC/BISON style of lowest-first. This could be made configurable if there is demand.
-* The dot in a regular expression is interpreted not to match vertical whitespace, and similar for the upper-case shorthands such as \D or \W. However, the express complement of a character class, such as [^aeiou], will absolutely match vertical whitespace, as will \s. Additionally, the shorthand \R is designated as universal-newline.
+* The dot in a regular expression is interpreted not to match vertical whitespace, and similar for the upper-case shorthands such as \D or \W. However, the express complement of a character class, such as [^aeiou], will absolutely match vertical whitespace, as will \s. Additionally, the shorthand \R is designated as universal-newline, and the named-reference {ALL} means absolutely any character whatsoever.
 * It would be nice to be able to plug in the Unicode character class definitions (either narrow or full) into the set of preloaded character classes. (There is a parameter for this, but it doesn't do anything good yet.)
