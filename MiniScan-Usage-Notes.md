@@ -10,7 +10,7 @@ A general reference to regular expressions may be found with a web search. Here 
 * `\xAB` - Match character #111 (decimal)
 * `\uABCD` - Match Unicode codepoint 0xABCD
 * `\UABCD1234` - Match extended 32-bit Unicode code point.
-* `\a`, `\b`, `\t`, `\n`, `\v`, `\f`, `\r` -- Control codes 8-13
+* `\a`, `\b`, `\t`, `\n`, `\v`, `\f`, `\r` -- Control codes 7-13: BEL, BS, TAB, NL, VT, FF, CR
 * `\0` -- nul character
 * `\e` -- Escape character (#27)
 * `\cX` -- Control X (so, for instance, `\cj` is the same as `\n`, and `\c@` is the same as \x00.)
