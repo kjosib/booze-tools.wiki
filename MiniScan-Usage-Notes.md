@@ -1,0 +1,39 @@
+# Regular Expression Dialect
+
+A general reference to regular expressions may be found with a web search. Here are some of the dialectical features of MiniScan:
+* `z{4}` - same as `zzzz`
+* `x{2,5}` - same as `xxx?x?x?`
+* `y{3,}` - same as `yyyy*`
+* `.` - Match any character other than vertical whitespace
+* `{ANY}` - Match any character at all, including vertical whitespace
+* `{foo}` - Match named sub-expression `foo` as defined in an earlier call to `.let('foo', r'some-expression')`. Also, a fair number of these are predefined, such as `{alpha}`, `{digit}`, `{alnum}`, `{hex}`, and the entire set of ASCII non-printing characters according to their standard abbreviations in upper case.
+* `\xAB` - Match character #111 (decimal)
+* `\uABCD` - Match Unicode codepoint 0xABCD
+* `\UABCD1234` - Match extended 32-bit Unicode code point.
+* `\a`, `\b`, `\t`, `\n`, `\v`, `\f`, `\r` -- Control codes 8-13
+* `\0` -- nul character
+* `\e` -- Escape character (#27)
+* `\cX` -- Control X (so, for instance, `\cj` is the same as `\n`, and `\c@` is the same as \x00.)
+* `\R` -- Universal newline, so any of `\n`, `\r`, or `\r\n` to support Unix, Apple, and Dos line endings.
+
+The following anchors may apply to whole patterns but cannot be used in a named subpattern:
+* `R/S` - Match an R, but only if an S comes next in the input -- but see limitations.
+* `^R`  - Match an R at the beginning of a line.
+* `^^R` - Match an R NOT at the beginning of a line.
+* `R$` - Match an R at the end of a line, which also includes end-of-file even if not terminated by a newline.
+* `$` - Match "end-of-file". The scan instance's `.matched_text()` will be empty in this case.
+
+# Limitations
+Like any DFA-based scanner, MiniScan doesn't deal with back-references, group capture, or balanced braces.
+Also, the trailing-context feature is a bit different from FLEX:
+* it understands that `foo*/bar|qux` has a fixed-length trailing context,
+* it can deal with `foo/bar(fly|rista)`, but
+* `foo*/bar(fly|rista)` has variable-length on both sides of the slash: this is not supported at this time.
+* In a Dos-pattern text (with CR-LF line endings) the begin- and end-line anchors are both true between the two halves of the line-termination sequence. There's not much you can do about this except convert line endings before scanning.
+
+# Ideas for enhancement
+The begin-of-line test is but one possible leading context, and it's hard-coded in the scan algorithm. Arbitrary regular leading-context assertions could possibly be done as a separate and presumably much smaller DFA.
+
+It might be nice to have an ignore-case modifier on a pattern, part thereof, or even an entire scan condition. There are a few different possible approaches to this.
+
+It is occasionally nice to be able to scan one lexeme and then emit multiple tokens based on some further analysis. One use case is indent-grammars, where you have to keep a stack of indentation depths to determine how many scopes you've just exited. Again, there are several valid ways.
