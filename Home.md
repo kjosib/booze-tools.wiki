@@ -27,6 +27,8 @@ The MiniScan usage notes page covers the regular expression dialect and limitati
 This is your basic LALR(1) parser accepting BNF rules, with one key extra-fancy feature:
 * You can have more than one "start" symbol within a single grammar, and select among them at parse time.
 
+In your application, you might want to be able to parse specific sub-phrases of a larger language without having to duplicate (parts of) the grammar. There is real application of this feature in the way the `miniscan` module grapples with named sub-expressions, which may not contain anchors but otherwise run the gamut of regular expressions.
+
 The `miniparse` how-to page contains further detail.
 
 # Examples:
