@@ -33,8 +33,10 @@ Also, the trailing-context feature is a bit different from FLEX:
 * In a Dos-pattern text (with CR-LF line endings) the begin- and end-line anchors are both true between the two halves of the line-termination sequence. There's not much you can do about this except convert line endings before scanning.
 
 # Ideas for enhancement
-The begin-of-line test is but one possible leading context, and it's hard-coded in the scan algorithm. Arbitrary regular leading-context assertions could possibly be done as a separate and presumably much smaller DFA.
+* It would be nice to be able to plug in the Unicode character class definitions (either narrow or full) into the set of preloaded character classes. (There is a parameter for this, but it doesn't do anything good yet.)
 
-It might be nice to have an ignore-case modifier on a pattern, part thereof, or even an entire scan condition. There are a few different possible approaches to this.
+*The begin-of-line test is but one possible leading context, and it's hard-coded in the scan algorithm. Arbitrary regular leading-context assertions could possibly be done as a separate and presumably much smaller DFA.
 
-It is occasionally nice to be able to scan one lexeme and then emit multiple tokens based on some further analysis. One use case is indent-grammars, where you have to keep a stack of indentation depths to determine how many scopes you've just exited. Again, there are several valid ways.
+*It might be nice to have an ignore-case modifier on a pattern, part thereof, or even an entire scan condition. There are a few different possible approaches to this.
+
+*It is occasionally nice to be able to scan one lexeme and then emit multiple tokens based on some further analysis. One use case is indent-grammars, where you have to keep a stack of indentation depths to determine how many scopes you've just exited. Again, there are several valid ways.
