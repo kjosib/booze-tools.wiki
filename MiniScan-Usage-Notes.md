@@ -34,9 +34,6 @@ Also, the trailing-context feature is a bit different from FLEX:
 
 # Ideas for enhancement
 * It would be nice to be able to plug in the Unicode character class definitions (either narrow or full) into the set of preloaded character classes. (There is a parameter for this, but it doesn't do anything good yet.)
-
-*The begin-of-line test is but one possible leading context, and it's hard-coded in the scan algorithm. Arbitrary regular leading-context assertions could possibly be done as a separate and presumably much smaller DFA.
-
-*It might be nice to have an ignore-case modifier on a pattern, part thereof, or even an entire scan condition. There are a few different possible approaches to this.
-
-*It is occasionally nice to be able to scan one lexeme and then emit multiple tokens based on some further analysis. One use case is indent-grammars, where you have to keep a stack of indentation depths to determine how many scopes you've just exited. Again, there are several valid ways.
+* The begin-of-line test is but one possible leading context, and it's hard-coded in the scan algorithm. Arbitrary regular leading-context assertions could possibly be done as a separate and presumably much smaller DFA.
+* It might be nice to have an ignore-case modifier on a pattern, part thereof, or even an entire scan condition. There are a few different possible approaches to this.
+* It is occasionally nice to be able to scan one lexeme and then emit multiple tokens based on some further analysis. One use case is indent-grammars, where you have to keep a stack of indentation depths to determine how many scopes you've just exited. Again, there are several valid ways.
