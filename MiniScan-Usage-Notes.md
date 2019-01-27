@@ -7,10 +7,15 @@ A general reference to regular expressions may be found with a web search. Here 
 * `.` - Match any character **other than** vertical whitespace
 * `\s` - Match any whitespace character, **including** vertical whitespace
 * `{ANY}` - Match any character at all, including vertical whitespace
-* `{foo}` - Match named sub-expression `foo` as defined in an earlier call to `.let('foo', r'some-expression')`. Also, a fair number of these are predefined, such as `{alpha}`, `{digit}`, `{alnum}`, `{hex}`, and the entire set of ASCII non-printing characters according to their standard abbreviations in upper case.
+* `{foo}` - Match named sub-expression `foo` as defined in an earlier call to `.let('foo', r'some-expression')`. Also, a fair number of these are predefined, such as POSIX classes like `{alpha}`, `{digit}`, `{alnum}`, `{xdigit}` (List cribbed from [here](https://www.regular-expressions.info/posixbrackets.html)), and the entire set of ASCII non-printing characters according to their standard abbreviations in upper case as [listed here](http://www.asciitable.com/).
+* `[{upper}xyz]` - Any upper-case English letter, or the lower-case x, y, or z. (A named sub-expression which is only a character class may be used inside another character class.)
+* `[\d\s]` - Any digit or space character (including newline).
+* `[{foo}&&{alpha}]` - Match any member of class `foo` which is also an English letter.
+* `[{alpha}$$^AEIOUaeiou]` - Match an English Consonant. 
 * `\xAB` - Match character #111 (decimal)
 * `\uABCD` - Match Unicode codepoint 0xABCD
 * `\UABCD1234` - Match extended 32-bit Unicode code point.
+* `\d`, `\l`, `\w`, `\s`, `\h` -- Respectively digits, letters, "word-characters", whitespace (including vertical), and horizontal-whitespace (including backspace).
 * `\a`, `\b`, `\t`, `\n`, `\v`, `\f`, `\r` -- Control codes 7-13: BEL, BS, TAB, NL, VT, FF, CR
 * `\0` -- nul character
 * `\e` -- Escape character (#27)
