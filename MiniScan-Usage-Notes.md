@@ -16,6 +16,7 @@ A general reference to regular expressions may be found with a web search. Here 
 * `\uABCD` - Match Unicode codepoint 0xABCD
 * `\UABCD1234` - Match extended 32-bit Unicode code point.
 * `\d`, `\l`, `\w`, `\s`, `\h` -- Respectively digits, letters, "word-characters", whitespace (including vertical), and horizontal-whitespace (including backspace).
+* `\D`, `\L`, `\W`, `\S`, `\H` -- almost-complements of the above: excluding vertical whitespace in every case. (use, for instance, `[^\d]` if you want true-complement of `\d`.
 * `\a`, `\b`, `\t`, `\n`, `\v`, `\f`, `\r` -- Control codes 7-13: BEL, BS, TAB, NL, VT, FF, CR
 * `\0` -- nul character
 * `\e` -- Escape character (#27)
