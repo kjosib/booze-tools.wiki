@@ -37,3 +37,6 @@ Out of the box, those scanner states support methods to:
 
 The `miniscan.Definition.scan` method provides a way to store a reference to an environment in the scanner state object, and also a way to specify the initial scan condition.
 
+Instead of decorating function, you can also do something like:
+* `lexer.on(pattern)(None)`, then any matches of `pattern` will be skipped over without emitting anything from the scanner.
+* `lexer.on(pattern)(aString)`, then the string and the match-text will made into a pair suitable as a token for the generic parse algorithm described at [[MiniParse How To]].
