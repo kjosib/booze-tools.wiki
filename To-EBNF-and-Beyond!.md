@@ -10,14 +10,16 @@ But imagine the parse tree that specifies: You're going to get a null, or a firs
 
 What if we defined a couple of macros (using a hypothetical syntax):
 ```
-list-of(foo sep) -> : empty-list
+list-of(foo sep) -> :empty_list
  | non-empty-list-of(foo sep)
  | .non-empty-list-of(foo sep) sep
 
-non-empty-list-of(foo sep) -> foo : singleton
- | .non-empty-list-of(foo sep) sep .foo : append
+non-empty-list-of(foo sep) -> foo :singleton
+ | .non-empty-list-of(foo sep) sep .foo :append
 ```
 
-Then, assuming the macro substitution is sensible, then anywhere in the grammar, we could have a `list-of(element COMMA)` and everything just magically works. Yes, this does mean the `empty-list`, `singleton`, and `append` messages need to be defined in some sufficiently-generic way, but this is not unlikely.
+Then, assuming the macro substitution is sensible, then anywhere in the grammar, we could have a `list-of(element COMMA)` and everything just magically works. Yes, this does mean the `empty_list`, `singleton`, and `append` messages need to be defined in some sufficiently-generic way, but this is not unlikely.
+
+And indeed this is exactly what MacroParse does. You can see it at work in the [JSON example](https://github.com/kjosib/booze-tools/blob/master/example/json.md).
 
 With a macro facility like this, I don't believe traditional EBNF structures would be missed.
