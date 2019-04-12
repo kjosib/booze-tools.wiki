@@ -1,10 +1,8 @@
-# Regular Expression Dialect
-
 A general reference to regular expressions may be found with a web search. Here are some of the dialectical features of MiniScan:
 * `z{4}` - same as `zzzz`
 * `x{2,5}` - same as `xxx?x?x?`
 * `y{3,}` - same as `yyyy*`
-* `.` - Match any character **other than** vertical whitespace
+* `.` -- same as `{DOT}` - Match any character **other than** vertical whitespace
 * `\s` - Match any whitespace character, **including** vertical whitespace
 * `{ANY}` - Match any character at all, including vertical whitespace
 * `{foo}` - Match named sub-expression `foo` as defined in an earlier call to `.let('foo', r'some-expression')`. Also, a fair number of these are predefined, such as POSIX classes like `{alpha}`, `{digit}`, `{alnum}`, `{xdigit}` (List cribbed from [here](https://www.regular-expressions.info/posixbrackets.html)), and the entire set of ASCII non-printing characters according to their standard abbreviations in upper case as [listed here](http://www.asciitable.com/).
