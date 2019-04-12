@@ -1,11 +1,14 @@
-A general reference to regular expressions may be found with a web search. Here are some of the dialectical features of MiniScan:
+A general reference to regular expressions may be found with a web search. Here are some of the dialectical features of MiniScan and MacroParse (which both use the same regex analysis grammar):
 * `z{4}` - same as `zzzz`
 * `x{2,5}` - same as `xxx?x?x?`
 * `y{3,}` - same as `yyyy*`
 * `.` -- same as `{DOT}` - Match any character **other than** vertical whitespace
 * `\s` - Match any whitespace character, **including** vertical whitespace
 * `{ANY}` - Match any character at all, including vertical whitespace
-* `{foo}` - Match named sub-expression `foo` as defined in an earlier call to `.let('foo', r'some-expression')`. Also, a fair number of these are predefined, such as POSIX classes like `{alpha}`, `{digit}`, `{alnum}`, `{xdigit}` (List cribbed from [here](https://www.regular-expressions.info/posixbrackets.html)), and the entire set of ASCII non-printing characters according to their standard abbreviations in upper case as [listed here](http://www.asciitable.com/).
+* `{foo}` - Match named sub-expression `foo` as defined in earlier:  
+In MiniScan, by a call to `.let('foo', r'some-expression')`.  
+In a MacroParse document, using the `Definitions` header.  
+Also, a fair number of these are predefined, such as POSIX classes like `{alpha}`, `{digit}`, `{alnum}`, `{xdigit}` (List cribbed from [here](https://www.regular-expressions.info/posixbrackets.html)), and the entire set of ASCII non-printing characters according to their standard abbreviations in upper case as [listed here](http://www.asciitable.com/).
 * `[{upper}xyz]` - Any upper-case English letter, or the lower-case x, y, or z. (A named sub-expression which is only a character class may be used inside another character class.)
 * `[\d\s]` - Any digit or space character (including newline).
 * `[{foo}&&{alpha}]` - Match any member of class `foo` which is also an English letter.
