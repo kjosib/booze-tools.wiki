@@ -29,7 +29,10 @@ The following anchors may apply to whole patterns but cannot be used in a named 
 * `^R`  - Match an R at the beginning of a line.
 * `^^R` - Match an R NOT at the beginning of a line.
 * `R$` - Match an R at the end of a line, which also includes end-of-file even if not terminated by a newline.
-* `$` - Match "end-of-file". The scan instance's `.matched_text()` will be empty in this case.
+* `<<EOF>>` - Match "end-of-file". The scan instance's `.matched_text()` will be empty in this case.
+* `foobar<<EOF>>` - Match `foobar` at the end of the file.
+* `foobar/baz<<EOF>>` - Match `foobar` only if it precedes `baz` at the end of the file.
+* The `<<EOF>>` incantation only means "end-of-file" at the end of a pattern. You want to match those specific characters? Put them in parentheses or something.
 
 # Limitations
 Like any DFA-based scanner, MiniScan doesn't deal with back-references, group capture, or balanced braces.
