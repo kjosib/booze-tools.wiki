@@ -12,7 +12,7 @@ Also, a fair number of these are predefined, such as POSIX classes like `{alpha}
 * `[{upper}xyz]` - Any upper-case English letter, or the lower-case x, y, or z. (A named sub-expression which is only a character class may be used inside another character class.)
 * `[\d\s]` - Any digit or space character (including newline).
 * `[{foo}&&{alpha}]` - Match any member of class `foo` which is also an English letter.
-* `[{alpha}$$^AEIOUaeiou]` - Match an English Consonant. 
+* `[{alpha}&&^AEIOUaeiou]` - Match an English Consonant. 
 * `\xAB` - Match character #111 (decimal)
 * `\uABCD` - Match Unicode codepoint 0xABCD
 * `\UABCD1234` - Match extended 32-bit Unicode code point.
