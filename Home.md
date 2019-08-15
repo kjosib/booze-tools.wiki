@@ -41,7 +41,7 @@ The MiniScan how-to page explains in detail how to get set up and working with t
 The MiniScan usage notes page covers the regular expression dialect and limitations.
 
 # `miniparse`
-This is your basic LALR(1) parser accepting BNF rules, with one key extra-fancy feature:
+This is your basic LALR(1) or LR(1) parser accepting BNF rules, with one key extra-fancy feature:
 * You can have more than one "start" symbol within a single grammar, and select among them at parse time.
 
 In your application, you might want to be able to parse specific sub-phrases of a larger language without having to duplicate (parts of) the grammar. There is real application of this feature in the way the `miniscan` module grapples with named sub-expressions, which may not contain anchors but otherwise run the gamut of regular expressions.
@@ -49,13 +49,11 @@ In your application, you might want to be able to parse specific sub-phrases of 
 The `miniparse` how-to page contains further detail.
 
 # GLR bits:
-The algorithms are in place for generating non-deterministic parse tables up through LALR, and a simple
-test-parse routine is provided for both GLR(0) and GLALR. There are a number of goals for this line of development:
+The algorithms are in place for generating non-deterministic parse tables for all supported strengths. These are a straightforward extension of the deterministic case.
 
-* Better factoring for the deterministic parse table generation: it can be understood as building a non-deterministic table and then resolving conflicts according to precedence declarations.
-* A solid basis for something like IE-LALR providing full LR(1) capability.
-* A decently efficient mostly-deterministic parse engine corresponding to the way GLR mode works in BISON, along with a corresponding compact-table architecture that can be transmuted to the host-language of your choice.
-* An extension to non-deterministic parsing to allow arbitrary semantic predicates to determine if a rule should match, or to break ties. One application is dynamic precedence: you could consult a symbol table at run-time to determine whether to shift or reduce. (Not that such is probably a good language feature...)
+Simple routines are provided for both a test-parse (unconcerned with semantics) and normal semantic parsing with a tree-structured stack.
+
+A tree-structured stack works OK for mild non-determinism over small-ish inputs, but it's not really ready for prime time. Preferable is a true graph-structured stack, with merging as in *Elk-Hound* or *Bison*. The code is yet to come. With it will probably arrive various disambiguation strategies, including support for computed semantic predicates.
 
 # Examples:
 For a complete, functional, working, tested example, please see the `example` folder, and in particular the file `JSON.py` therein defined. To see it in action, look in `tests/test_examples.py`.
