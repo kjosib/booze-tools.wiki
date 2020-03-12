@@ -42,5 +42,5 @@ but its return value is ignored. In particular:
 The `miniscan.Definition.scan` method provides a way to specify the initial scan condition, and also a kludge to keep a reference to an environment object in the scanner state for the duration of the scan.
 
 # About Tokens:
-When you emit tokens from the scanner, they will come out as a 4-tuple of _<kind, semantic, start, end>_ which is
-suitable for the enclosed parsing subsystems such as described at [[MiniParse How To]]. If for some reason you only want one or two fields, you'll have to reprocess the yield of the scan.
+When you emit tokens from the scanner, they will come out as a 2-tuple of _<kind, semantic>_ which is
+suitable for the enclosed parsing subsystems such as described at [[MiniParse How To]]. If for some reason you only want, say, the token kind, just reprocess the yield of the scan with something like `[kind for kind, semantic in foo.scan(text)]`. Conversely, if you want to include location-tracking information, you can either handle it explicitly in your actions or wait for the next update; watch this space.
