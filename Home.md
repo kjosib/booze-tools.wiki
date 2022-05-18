@@ -1,5 +1,11 @@
 # Welcome to the booze-tools wiki!
 
+## Documentation is Moving:
+
+The new location is https://boozetools.readthedocs.io/en/latest/ but not everything has necessarily moved over just yet.
+
+## What have we got here?
+
 As mentioned on the `readme.md` file, booze-tools is a set of language-processing tools.
 
 At the moment, these are:
